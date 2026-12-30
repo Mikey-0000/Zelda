@@ -594,3 +594,11 @@ button, .btn, .mask, .slot, .pl-slot, .tl .g, .song, .tuft, .skull, a { touch-ac
 .wmseal:hover { transform: translateY(-4px) scale(1.06); opacity: 1; box-shadow: inset 0 0 0 3px #120a05, inset 0 0 0 4px #b8860b, 0 10px 22px #000b, 0 0 28px #f4c542aa; }
 .wmseal:focus-visible { outline: 3px solid #ffe45a; outline-offset: 3px; }
 @media (max-width: 640px) { .wmseal { right: 8px; bottom: 50px; padding: 5px 8px 4px; } .wmseal .wm-tri { width: 22px; height: 20px; } .wmseal span { font-size: .6rem; letter-spacing: 1.5px; } .sigtxt b { font-size: 1.45rem; letter-spacing: 3px; } .wm-tri { width: 28px; height: 25px; } .signature { margin-top: 40px; } }
+
+/* Dialog corners: clean rounded frame with gold corner ornaments (replaces clipped torn edge) */
+#dialog .box { clip-path: none; border-radius: 10px; border: 2px solid #5a3f1a; box-shadow: 0 0 0 3px #1b120a, 0 0 0 5px #b8860b, 0 14px 40px #000, inset 0 0 0 4px #e8d5a0, inset 0 0 0 5px #7a5a2a, inset 0 0 40px rgba(90,50,10,.45); }
+#dialog .box::before, #dialog .box::after { content: "❖"; position: absolute; font-size: .9rem; line-height: 1; color: #b8860b; text-shadow: 0 0 2px #fff6; }
+#dialog .box::before { top: 7px; left: 10px; box-shadow: none; }
+#dialog .box::after { top: 7px; right: 10px; }
+#dialog .who { padding-left: 22px; }
+@media (max-width: 640px) { #dialog .box { border-radius: 8px; } }
