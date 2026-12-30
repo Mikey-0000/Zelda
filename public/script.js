@@ -678,6 +678,23 @@
   });
   addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
+
+  /* ================= WATERMARK: MIKEY-0000 ================= */
+  (function () {
+    const TRI = '<svg viewBox="0 0 100 90" class="wm-tri"><g fill="#f4c542" stroke="#7a5a05" stroke-width="3"><path d="M50 3 L72 42 L28 42Z"/><path d="M28 46 L50 85 L6 85Z"/><path d="M72 46 L94 85 L50 85Z"/></g></svg>';
+    // footer signature on every page
+    const main = $('main') || document.body;
+    const sig = el('div', 'signature', `<svg class="ornament" viewBox="0 0 480 28"><g fill="none" stroke="#b8860b" stroke-width="2"><path d="M10 14 H190 M290 14 H470"/><path d="M190 14 Q205 2 220 14 Q205 26 190 14Z M260 14 Q275 2 290 14 Q275 26 260 14Z"/></g></svg>
+      <div class="sigrow">${TRI}<div class="sigtxt"><small>Forged in Hyrule by</small><b>Mikey-0000</b></div>${TRI}</div>`, main);
+    // floating seal
+    const seal = el('button', 'wmseal', `${TRI}<span>MIKEY-0000</span>`, document.body);
+    seal.setAttribute('aria-label', 'Mark of Mikey-0000');
+    seal.onclick = e => {
+      sfx.item(); spark(e.clientX, e.clientY, '#f4c542', 40, 6, 50);
+      say(['This land was crafted by Mikey-0000.', 'The Mark of the Hero is yours to keep.'], 'Mikey-0000', () => { if (!save.sealed) { save.sealed = true; persist(); gainRupees('purple', innerWidth / 2, innerHeight / 2); } });
+    };
+  })();
+
   addEventListener('pointerdown', () => ac(), { once: true });
   drawHUD(); parallax(); checkStones();
   window.__hyrule = { save, say, itemGet, rupeeRain, openInv, toggleNight, playNote };
